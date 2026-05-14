@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Otieno Javis | Software Developer & Data Scientist</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-light: #f8fafc;
+      --card-light: #ffffff;
+      --text-light: #0f172a;
+      --text-muted-light: #475569;
+      --border-light: #e2e8f0;
+      --accent: #3b82f6;
+      --accent-dark: #2563eb;
+      --accent-glow: rgba(59, 130, 246, 0.15);
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      --transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    body.dark {
+      --bg-light: #0f172a;
+      --card-light: #1e293b;
+      --text-light: #f1f5f9;
+      --text-muted-light: #cbd5e1;
+      --border-light: #334155;
+      --accent: #60a5fa;
+      --accent-dark: #3b82f6;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(var(--bg-light-rgb), 0.75);
+      border-bottom: 1px solid var(--border-light);
+      z-index: 100;
+      padding: 1rem 0;
+    }
+
+    body.dark .navbar {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-light);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--card-light);
+      border: 1px solid var(--border-light);
+      border-radius: 2rem;
+      padding: 0.4rem 0.9rem;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--text-light) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    body.dark .hero-content h1 {
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+    }
+
+    .badge-title {
+      display: inline-block;
+      background: var(--accent-glow);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .role-badge {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin: 1rem 0 0.5rem;
+    }
+    .role-pill {
+      background: var(--card-light);
+      border: 1px solid var(--accent);
+      border-radius: 40px;
+      padding: 0.25rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 0.75rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-primary:hover, .btn-outline:hover { transform: translateY(-2px);}
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border: none;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .skill-category {
+      background: var(--card-light);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      flex: 1 1 240px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .skill-category:hover { box-shadow: var(--shadow-md);}
+
+    .skill-category h3 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-tags span {
+      background: var(--bg-light);
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid var(--border-light);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      background: var(--card-light);
+      border-radius: 1.5rem;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tech-stack {
+      font-size: 0.75rem;
+      margin: 0.6rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tech-stack span {
+      background: var(--accent-glow);
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-family: monospace;
+      font-size: 0.7rem;
+    }
+
+    .project-desc {
+      color: var(--text-muted-light);
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .project-links a {
+      color: var(--accent);
+      margin-right: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+
+    .difficulty {
+      font-size: 0.7rem;
+      background: #10b98120;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      color: #10b981;
+    }
+
+    .info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .info-card {
+      background: var(--card-light);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      flex: 1;
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border-light);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2.2rem; }
+      .nav-links { gap: 1rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-flex">
+      <div class="logo">OJ<span style="color:var(--accent);">.</span>dev</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="darkModeToggle"><i class="fas fa-moon"></i> <span id="themeText">Dark</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge-title"><i class="fas fa-robot"></i> Software Developer & Data Scientist</span>
+          <h1>Otieno Javis</h1>
+          <div class="role-badge">
+            <span class="role-pill"><i class="fas fa-code"></i> Software Developer</span>
+            <span class="role-pill"><i class="fas fa-chart-line"></i> Data Scientist</span>
+            <span class="role-pill"><i class="fas fa-brain"></i> AI Engineer</span>
+          </div>
+          <p style="font-size: 1.2rem; color: var(--text-muted-light); margin: 1rem 0;">Building intelligent systems in EduTech, FinTech, AgriTech, Computer Vision & NLP</p>
+          <div class="btn-group">
+            <a href="#projects" class="btn-primary"><i class="fas fa-arrow-down"></i> View Projects</a>
+            <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
+          </div>
+        </div>
+        <div style="font-size: 6rem; opacity: 0.8;"><i class="fas fa-microchip" style="color: var(--accent);"></i></div>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <h2 class="section-title">About me</h2>
+      <div style="background: var(--card-light); border-radius: 1.5rem; padding: 2rem; border:1px solid var(--border-light);">
+        <p style="font-size: 1.05rem; margin-bottom: 1rem;">I am a <strong>Software Developer and Data Scientist</strong> specializing in full-stack engineering, machine learning, and data-driven systems. I have experience building scalable web applications using PHP (Yii2), Python (Django), ASP.NET, and modern frontend technologies while leveraging AI for real-world impact. My work spans fintech systems, agritech platforms, transport management, CCTV data intelligence, aquatic data systems, and advanced AI domains like <strong>Natural Language Processing and Computer Vision</strong>.</p>
+        <p>I am passionate about solving meaningful problems in agriculture, finance, education, transportation, and data intelligence — with a focus on clean architecture, MLOps, and responsible AI.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="container" style="margin-top: 4rem;">
+      <h2 class="section-title">Technical Arsenal</h2>
+      <div class="skills-grid">
+        <div class="skill-category"><h3>Languages</h3><div class="skill-tags"><span>Python</span><span>PHP</span><span>C#</span><span>JavaScript</span><span>SQL</span></div></div>
+        <div class="skill-category"><h3>Frameworks</h3><div class="skill-tags"><span>Django</span><span>Yii2</span><span>ASP.NET</span><span>Bootstrap 5</span><span>React</span></div></div>
+        <div class="skill-category"><h3>ML & Data Science</h3><div class="skill-tags"><span>Scikit-learn</span><span>Pandas</span><span>NLP (spaCy,NLTK)</span><span>OpenCV</span><span>TensorFlow</span><span>XGBoost</span></div></div>
+        <div class="skill-category"><h3>Databases</h3><div class="skill-tags"><span>MySQL</span><span>PostgreSQL</span><span>Oracle DB</span></div></div>
+        <div class="skill-category"><h3>Tools & DevOps</h3><div class="skill-tags"><span>Git/GitHub</span><span>REST APIs</span><span>Docker</span><span>Jupyter</span></div></div>
+      </div>
+    </section>
+
+    <!-- Projects Section (13 projects including new EduTech AI projects) -->
+    <section id="projects" class="container" style="margin-top: 4rem;">
+      <h2 class="section-title">Flagship Projects</h2>
+      <div class="projects-grid">
+        <!-- Aquatic Data Management -->
+        <div class="project-card"><div class="card-content"><div class="project-title">Aquatic Data Management <span class="difficulty"><i class="fas fa-chart-line"></i> Interm.</span></div><div class="tech-stack"><span>PHP/Yii2</span><span>MySQL</span></div><div class="project-desc">Web-based aquaculture farm management: inventory, production tracking, decision support.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOtie831/aquadata" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">🌾 AgriTech</span></div></div></div>
+        <!-- Farm Management System -->
+        <div class="project-card"><div class="card-content"><div class="project-title">Farm Management System <span class="difficulty"><i class="fas fa-seedling"></i> Advanced</span></div><div class="tech-stack"><span>Python/Django</span><span>PostgreSQL</span></div><div class="project-desc">Smart farm operations, inventory & productivity analytics for agribusiness.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOtie831/farmpython" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">🚜 AgriTech</span></div></div></div>
+        <!-- Fish Farm Management -->
+        <div class="project-card"><div class="card-content"><div class="project-title">Fish Farm Management <span class="difficulty"><i class="fas fa-fish"></i> Interm.</span></div><div class="tech-stack"><span>PHP/Yii2</span><span>MySQL</span></div><div class="project-desc">Stock tracking, feeding schedules, production monitoring for fish farming.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/fishfarm" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">🐟 AquaTech</span></div></div></div>
+        <!-- Fintech Financial Statement -->
+        <div class="project-card"><div class="card-content"><div class="project-title">Fintech Financial Statement <span class="difficulty"><i class="fas fa-chart-pie"></i> Advanced</span></div><div class="tech-stack"><span>PHP/Yii2</span><span>MySQL</span></div><div class="project-desc">Banking platform for financial statements, reporting, accounting ops.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/Finance" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">💰 FinTech</span></div></div></div>
+        <!-- CCTV Sales Data Management -->
+        <div class="project-card"><div class="card-content"><div class="project-title">CCTV Sales Data Management <span class="difficulty">Interm.</span></div><div class="tech-stack"><span>Python</span><span>PostgreSQL</span></div><div class="project-desc">Track CCTV sales, customer records, inventory with DB reporting.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/cctvmis" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">📊 Data Systems</span></div></div></div>
+        <!-- AI-Powered University Course Recommendation System -->
+        <div class="project-card"><div class="card-content"><div class="project-title">AI Course Recommendation <span class="difficulty"><i class="fas fa-graduation-cap"></i> Expert</span></div><div class="tech-stack"><span>Python</span><span>TF-IDF</span><span>Cosine Similarity</span><span>Pandas</span></div><div class="project-desc">AI-powered recommendation engine for university students. Uses TF-IDF and cosine similarity to suggest courses based on title, difficulty, ratings, and enrollment patterns. Helps students choose electives and specializations.</div><div class="project-meta"><div class="project-links"><a href="https://colab.research.google.com/drive/166i3K8_R5n_z8x_hzI7LepdEbWz0Ptl6?usp=sharing" target="_blank"><i class="fab fa-google"></i> Colab</a></div><span class="difficulty">🎓 EduTech / AI</span></div></div></div>
+        <!-- Energy Load Prediction Using Machine Learning -->
+        <div class="project-card"><div class="card-content"><div class="project-title">Energy Load Prediction <span class="difficulty"><i class="fas fa-bolt"></i> Expert</span></div><div class="tech-stack"><span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>Time Series</span></div><div class="project-desc">Load forecasting model for energy/resource demand using PDB dataset. Predicts future consumption patterns to optimize utilities and resource management.</div><div class="project-meta"><div class="project-links"><a href="https://colab.research.google.com/drive/1VGi6g22-4D5jJcB8hj5bnwqwKbpvAr4W?usp=sharing" target="_blank"><i class="fab fa-google"></i> Colab</a></div><span class="difficulty">⚡ Energy / AI</span></div></div></div>
+        <!-- Retail Sales Prediction -->
+        <div class="project-card"><div class="card-content"><div class="project-title">Retail Sales Prediction <span class="difficulty">Expert</span></div><div class="tech-stack"><span>Scikit-learn</span><span>Pandas</span><span>Regression</span></div><div class="project-desc">Predictive modeling for retail sales trends + forecasting to improve business intelligence and inventory planning.</div><div class="project-meta"><div class="project-links"><a href="https://colab.research.google.com/drive/1PnscvOPPLdk3fJ3vVubAYeXL-HSsBLHZ?usp=sharing" target="_blank"><i class="fab fa-google"></i> Colab</a></div><span class="difficulty">🤖 Retail AI</span></div></div></div>
+        <!-- Transport MIS (Oracle) -->
+        <div class="project-card"><div class="card-content"><div class="project-title">Transport MIS (Oracle) <span class="difficulty">Advanced</span></div><div class="tech-stack"><span>PHP/Yii2</span><span>Oracle DB</span></div><div class="project-desc">University transport scheduling, tracking, logistics with Oracle integration.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/TransportMIS" target="_blank"><i class="fab fa-github"></i> Code</a> <span><img src="https://media.licdn.com/media/AAYQAQSOAAgAAQAAAAAAABy3-hIQRcT8QpykdK6OdWi7yQ.png" width="16" alt="Oracle"></span></div><span class="difficulty">🚌 EdTech</span></div></div></div>
+        <!-- NLP Text Analysis Suite -->
+        <div class="project-card"><div class="card-content"><div class="project-title">NLP Text Analysis Suite <span class="difficulty"><i class="fas fa-language"></i> Expert</span></div><div class="tech-stack"><span>Python</span><span>spaCy</span><span>NLTK</span><span>Transformers</span></div><div class="project-desc">Natural language processing pipeline for sentiment analysis, named entity recognition, and text classification. Applied to financial documents and customer feedback.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/NLP1" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">🧠 NLP / AI</span></div></div></div>
+        <!-- Computer Vision Project -->
+        <div class="project-card"><div class="card-content"><div class="project-title">Real-time CV: Object Detection <span class="difficulty"><i class="fas fa-eye"></i> Advanced</span></div><div class="tech-stack"><span>Python</span><span>OpenCV</span><span>YOLO</span><span>TensorFlow</span></div><div class="project-desc">Real-time video analysis and object detection system for surveillance & retail analytics. Detects multiple classes with live webcam/stream support.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/realtimeCV" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">🖥️ Computer Vision</span></div></div></div>
+
+        <!-- NEW: AI Missing Marks Detection & Grade Anomaly System -->
+        <div class="project-card"><div class="card-content"><div class="project-title">AI Missing Marks & Grade Anomaly <span class="difficulty"><i class="fas fa-exclamation-triangle"></i> Expert</span></div><div class="tech-stack"><span>Python</span><span>Scikit-learn</span><span>Isolation Forest</span><span>Pandas</span><span>Matplotlib</span></div><div class="project-desc">Intelligent system that detects missing marks and identifies grade anomalies/outliers in university grading systems. Flags incomplete records and suspicious grading patterns to ensure academic integrity.</div><div class="project-meta"><div class="project-links"><a href="https://colab.research.google.com/drive/17pZLH8a8SRxq22932Urdh8AkLxWbaoBN?usp=sharing" target="_blank"><i class="fab fa-google"></i> Colab</a></div><span class="difficulty">🎓 EduTech AI</span></div></div></div>
+
+        <!-- NEW: AI-Based University Financial Outcome Prediction & Institutional Performance Analysis -->
+        <div class="project-card"><div class="card-content"><div class="project-title">Univ. Financial Outcome Prediction <span class="difficulty"><i class="fas fa-chart-line"></i> Expert</span></div><div class="tech-stack"><span>Python</span><span>XGBoost</span><span>Random Forest</span><span>Pandas</span><span>Seaborn</span></div><div class="project-desc">Machine learning system that predicts university financial outcomes and analyzes institutional performance metrics. Helps universities optimize resource allocation and strategic planning.</div><div class="project-meta"><div class="project-links"><a href="https://colab.research.google.com/drive/1XBJpm6WShIWgyvXq7Q9zxrIYPISPs3Jp?usp=sharing" target="_blank"><i class="fab fa-google"></i> Colab</a></div><span class="difficulty">📊 EduTech / FinAI</span></div></div></div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section class="container" style="margin-top: 3rem;">
+      <div class="info-grid">
+        <div class="info-card"><h3><i class="fas fa-briefcase"></i> Experience Highlights</h3><p style="margin-top:1rem;">▪ Full-stack developer & Data Science consultant on fintech & agritech solutions<br>▪ Built AI recommendation engine for university course selection (TF-IDF, cosine similarity)<br>▪ Grade anomaly detection system to ensure academic integrity & identify missing marks<br>▪ University financial performance prediction & institutional analytics<br>▪ Energy load prediction models for demand forecasting & resource optimization<br>▪ Retail sales forecasting (+21% accuracy improvement)<br>▪ NLP pipelines for document analysis & real-time CV object detection systems<br>▪ Database architect for Oracle/PostgreSQL transport management systems</p></div>
+        <div class="info-card"><h3><i class="fas fa-graduation-cap"></i> Education</h3><p style="margin-top:1rem; font-weight: 600;">Bachelor of Science in Software Development</p><p>KCA University, Kenya</p><p style="margin-top:0.8rem;"><i class="fas fa-certificate"></i> Certifications: Oracle Database Associate, Machine Learning Specialization, Advanced Python for Data Science</p></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container" style="margin-top: 2rem;">
+      <h2 class="section-title">Let’s connect</h2>
+      <div style="background: var(--card-light); border-radius: 1.5rem; padding: 2rem; border:1px solid var(--border-light);">
+        <div class="contact-links">
+          <div class="contact-item"><i class="fas fa-envelope" style="color:var(--accent);"></i> odhiambojavis4@gmail.com</div>
+          <div class="contact-item"><i class="fas fa-phone-alt"></i> +254 759 959173</div>
+          <div class="contact-item"><i class="fab fa-github"></i> <a href="https://github.com/JavisOtie831" target="_blank" style="color:var(--accent);">github.com/JavisOtie831</a></div>
+          <div class="contact-item"><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/javis-odhiambo/" target="_blank" style="color:var(--accent);">linkedin.com/in/javis-odhiambo</a></div>
+        </div>
+        <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="https://github.com/JavisOtie831" class="btn-outline" style="padding:0.5rem 1.2rem;"><i class="fab fa-github"></i> GitHub profile</a>
+<!--          <a href="#" class="btn-outline" style="padding:0.5rem 1.2rem;"><i class="fas fa-file-alt"></i> Download Resume</a>-->
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>© 2026 Otieno Javis — Software Developer & Data Scientist | AI, Full-stack & Intelligent Systems</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      const toggleBtn = document.getElementById('darkModeToggle');
+      const themeTextSpan = document.getElementById('themeText');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const stored = localStorage.getItem('theme');
+      if (stored === 'dark' || (!stored && prefersDark)) {
+        document.body.classList.add('dark');
+        if(themeTextSpan) themeTextSpan.innerText = 'Light';
+      } else {
+        document.body.classList.remove('dark');
+        if(themeTextSpan) themeTextSpan.innerText = 'Dark';
+      }
+
+      if(toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          if(document.body.classList.contains('dark')) {
+            document.body.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            if(themeTextSpan) themeTextSpan.innerText = 'Dark';
+          } else {
+            document.body.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            if(themeTextSpan) themeTextSpan.innerText = 'Light';
+          }
+        });
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if(href === "#" || href === "") return;
+          const target = document.querySelector(href);
+          if(target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
