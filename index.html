@@ -1,535 +1,350 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Otieno Javis | Software Developer & Data Scientist</title>
-  <!-- Google Fonts & Font Awesome -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Javis Otieno | AgriTech Software Developer & Data Scientist</title>
+<meta name="description" content="AgriTech software developer in Nairobi building farm management systems, dashboards and AI that help farmers manage data and make better decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f1f6f2;--ink:#10221a;--muted:#4f6359;--accent:#1f7a4d;--accent2:#34c77b;--amber:#b57615;--glass-a:rgba(255,255,255,.78);--glass-b:rgba(255,255,255,.45);--glass-line:rgba(31,122,77,.18);--shadow:0 10px 40px -14px rgba(16,34,26,.25);--orb1:rgba(52,199,123,.35);--orb2:rgba(227,169,73,.25);--orb3:rgba(31,122,77,.25)}
+body.dark{--bg:#06120c;--ink:#eaf5ee;--muted:#9db3a5;--accent:#4cc38a;--accent2:#7ee8aa;--amber:#e3a949;--glass-a:rgba(255,255,255,.10);--glass-b:rgba(255,255,255,.03);--glass-line:rgba(255,255,255,.14);--shadow:0 14px 44px -14px rgba(0,0,0,.7);--orb1:rgba(52,199,123,.28);--orb2:rgba(227,169,73,.16);--orb3:rgba(31,122,77,.4)}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0)}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+.container{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0}
+.title{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:.5rem}
+.sub{color:var(--muted);margin-bottom:2rem;max-width:36rem}
 
-    :root {
-      --bg-light: #f8fafc;
-      --card-light: #ffffff;
-      --text-light: #0f172a;
-      --text-muted-light: #475569;
-      --border-light: #e2e8f0;
-      --accent: #3b82f6;
-      --accent-dark: #2563eb;
-      --accent-glow: rgba(59, 130, 246, 0.15);
-      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
-      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
-      --transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
-    }
+/* animated background */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);animation:float 18s ease-in-out infinite}
+.bg i:nth-child(1){width:42vw;height:42vw;left:-10vw;top:-8vw;background:var(--orb1)}
+.bg i:nth-child(2){width:36vw;height:36vw;right:-8vw;top:30vh;background:var(--orb2);animation-delay:-6s}
+.bg i:nth-child(3){width:46vw;height:46vw;left:25vw;bottom:-18vw;background:var(--orb3);animation-delay:-11s}
+@keyframes float{50%{transform:translate(4vw,5vh) scale(1.12)}}
 
-    body.dark {
-      --bg-light: #0f172a;
-      --card-light: #1e293b;
-      --text-light: #f1f5f9;
-      --text-muted-light: #cbd5e1;
-      --border-light: #334155;
-      --accent: #60a5fa;
-      --accent-dark: #3b82f6;
-      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-    }
+/* glass */
+.glass{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--glass-a),var(--glass-b));border:1px solid var(--glass-line);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.25);border-radius:1.25rem}
+.glass::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);transition:left .8s;pointer-events:none}
+.glass:hover::after{left:130%}
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg-light);
-      color: var(--text-light);
-      line-height: 1.5;
-      scroll-behavior: smooth;
-      transition: background 0.2s, color 0.2s;
-    }
+/* nav */
+.navbar{position:sticky;top:0;z-index:100;padding-top:env(safe-area-inset-top,0);background:linear-gradient(180deg,var(--glass-a),var(--glass-b));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--glass-line)}
+.nav-flex{display:flex;justify-content:space-between;align-items:center;min-height:4rem;gap:1rem}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;text-decoration:none}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--muted);transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.icon-btn{background:var(--glass-a);border:1px solid var(--glass-line);color:var(--ink);border-radius:2rem;padding:.4rem .9rem;cursor:pointer;font:inherit;font-size:.88rem;font-weight:500}
+.icon-btn:hover{border-color:var(--accent)}
+#menuBtn{display:none}
 
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:.7rem;font:600 1rem 'DM Sans',sans-serif;text-decoration:none;border:1px solid var(--accent);transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#04150c;border-color:transparent;box-shadow:0 8px 24px -8px var(--accent)}
+.btn-outline{background:var(--glass-b);color:var(--accent);backdrop-filter:blur(8px)}
+.btn-outline:hover{background:var(--glass-a)}
 
-    .navbar {
-      position: sticky;
-      top: 0;
-      backdrop-filter: blur(12px);
-      background: rgba(var(--bg-light-rgb), 0.75);
-      border-bottom: 1px solid var(--border-light);
-      z-index: 100;
-      padding: 1rem 0;
-    }
+/* hero */
+.hero{padding:3.5rem 0 3rem}
+.hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:2.5rem;align-items:center}
+.status{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem 1rem;border-radius:2rem;font-size:.85rem;font-weight:600;margin-bottom:1.2rem;color:var(--accent)}
+.status i{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent2);animation:pulse 1.6s infinite;box-shadow:0 0 0 0 var(--accent2)}
+@keyframes pulse{70%{box-shadow:0 0 0 .6rem transparent}}
+.hello{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.hello b{color:var(--amber)}
+.name{display:flex;align-items:center;gap:1rem;font-size:clamp(1.3rem,3vw,1.8rem);margin:.4rem 0;font-family:'Fraunces',serif}
+.name::before{content:"";width:3.2rem;height:3px;background:linear-gradient(90deg,var(--accent2),transparent);flex:none}
+.role{font-family:'Fraunces',serif;font-size:clamp(1.7rem,4.2vw,2.7rem);font-weight:700;color:var(--accent);min-height:1.3em}
+.role::after{content:"|";margin-left:2px;color:var(--amber);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);font-size:1.05rem;margin:1rem 0 0;max-width:33rem}
+.btn-group{display:flex;gap:.9rem;margin-top:1.6rem;flex-wrap:wrap}
+.socials{display:flex;gap:.8rem;margin-top:1.5rem}
+.socials a{width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;color:var(--muted);transition:all .2s}
+.socials a:hover{color:var(--accent);transform:translateY(-3px)}
+.photo-wrap{position:relative;display:grid;place-items:center;padding:1rem}
+.ring{position:absolute;width:min(78vw,22rem);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,var(--accent2),transparent 30%,var(--amber),transparent 70%,var(--accent2));animation:spin 10s linear infinite;filter:drop-shadow(0 0 28px var(--accent));-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{position:relative;width:min(64vw,18rem);aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid var(--glass-line);display:grid;place-items:center;font:700 4.5rem 'Fraunces',serif;color:var(--accent);background:linear-gradient(135deg,var(--glass-a),var(--glass-b))}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.float-chip{position:absolute;padding:.55rem .9rem;border-radius:2rem;font-size:.82rem;font-weight:600;display:flex;gap:.45rem;align-items:center;animation:bob 5s ease-in-out infinite}
+.float-chip i{color:var(--accent)}
+.fc1{top:6%;left:0}.fc2{bottom:12%;right:-2%;animation-delay:-2s}.fc3{bottom:2%;left:6%;animation-delay:-3.5s}
+@keyframes bob{50%{transform:translateY(-10px)}}
 
-    body.dark .navbar {
-      background: rgba(15, 23, 42, 0.9);
-    }
+/* skills marquee */
+.marquee{overflow:hidden;padding:1rem 0;border-block:1px solid var(--glass-line);background:linear-gradient(90deg,var(--glass-b),var(--glass-a),var(--glass-b));backdrop-filter:blur(10px);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:3rem;width:max-content;animation:scroll 32s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-weight:600;font-size:1.05rem;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:.6rem}
+.track span::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--accent2)}
+@keyframes scroll{to{transform:translateX(-50%)}}
 
-    .nav-flex {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
+/* services + about */
+.about-grid{display:grid;grid-template-columns:.9fr 1.2fr;gap:3rem;align-items:start}
+.services{display:grid;gap:1.3rem;border-left:2px solid var(--glass-line);padding-left:1.4rem}
+.service{position:relative;padding:1rem 1.1rem;display:flex;gap:1rem;align-items:flex-start;transition:transform .3s}
+.service:hover{transform:translateX(6px)}
+.service::before{content:"";position:absolute;left:calc(-1.4rem - 6px);top:1.5rem;width:10px;height:10px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+.service>i{font-size:1.5rem;color:var(--accent);margin-top:.2rem}
+.service h3{font-size:1.05rem;font-family:'DM Sans',sans-serif;font-weight:700}
+.service p{font-size:.88rem;color:var(--muted);line-height:1.5;margin-top:.15rem}
+.about p{color:var(--muted);margin-bottom:.9rem}
+.about strong{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-top:1.4rem}
+.stat{padding:1rem;text-align:center}
+.stat b{display:block;font:700 1.9rem 'Fraunces',serif;color:var(--accent)}
+.stat span{font-size:.8rem;color:var(--muted);line-height:1.3;display:block}
+.creds{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.creds span{font-size:.8rem;font-weight:600;padding:.35rem .8rem;border-radius:2rem;color:var(--accent);background:var(--glass-b);border:1px solid var(--glass-line)}
 
-    .logo {
-      font-weight: 800;
-      font-size: 1.6rem;
-      background: linear-gradient(135deg, var(--accent), #8b5cf6);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+/* projects */
+.now{display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem;align-items:center;padding:1.4rem 1.6rem;margin-bottom:2rem;border-color:var(--accent)}
+.now .ic{width:3.4rem;height:3.4rem;border-radius:1rem;display:grid;place-items:center;font-size:1.5rem;color:#04150c;background:linear-gradient(135deg,var(--accent2),var(--accent));animation:pulse 2s infinite}
+.now h3{font-size:1.3rem}
+.now p{color:var(--muted);font-size:.93rem}
+.badge{font-size:.78rem;font-weight:700;padding:.35rem .85rem;border-radius:2rem;color:var(--amber);border:1px solid var(--amber);white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.5rem}
+.chip{background:var(--glass-b);border:1px solid var(--glass-line);color:var(--ink);padding:.45rem 1rem;border-radius:2rem;cursor:pointer;font:500 .9rem 'DM Sans',sans-serif;transition:all .2s;backdrop-filter:blur(8px)}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));border-color:transparent;color:#04150c}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.3rem}
+.project-card{padding:1.4rem;display:flex;flex-direction:column;transition:transform .3s,border-color .3s;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.project-card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.project-card.agri{border-top:3px solid var(--accent2)}
+.tag{font-size:.78rem;font-weight:700;color:var(--amber);margin-bottom:.4rem}
+.project-title{font-size:1.15rem;margin-bottom:.5rem}
+.project-desc{color:var(--muted);font-size:.9rem}
+.help{margin:.9rem 0 0;padding:.75rem .9rem;border-radius:.8rem;background:rgba(52,199,123,.12);border-left:3px solid var(--accent2);font-size:.86rem;flex:1}
+.help b{color:var(--accent);display:block;font-size:.76rem;margin-bottom:.15rem}
+.tech-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 .8rem}
+.tech-stack span{background:var(--glass-b);border:1px solid var(--glass-line);color:var(--accent);padding:.12rem .6rem;border-radius:.4rem;font-size:.73rem;font-weight:600}
+.project-links a{color:var(--accent);font-weight:600;font-size:.88rem;text-decoration:none;margin-right:1rem}
+.project-links a:hover{text-decoration:underline}
 
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+/* contact */
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;padding:2.5rem;align-items:center}
+.contact p{color:var(--muted);margin:.6rem 0 1.3rem}
+.contact-links{display:grid;gap:.85rem}
+.contact-item{display:flex;align-items:center;gap:.8rem;text-decoration:none;word-break:break-word}
+.contact-item i{flex:none;width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:var(--glass-b);border:1px solid var(--glass-line)}
+.contact-item:hover{color:var(--accent)}
+footer{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.88rem}
 
-    .nav-links a {
-      text-decoration: none;
-      font-weight: 500;
-      color: var(--text-light);
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .theme-toggle {
-      background: var(--card-light);
-      border: 1px solid var(--border-light);
-      border-radius: 2rem;
-      padding: 0.4rem 0.9rem;
-      cursor: pointer;
-      font-size: 1rem;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
-
-    .hero {
-      padding: 5rem 0 4rem;
-    }
-
-    .hero-grid {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-    }
-
-    .hero-content h1 {
-      font-size: 3.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--text-light) 0%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    body.dark .hero-content h1 {
-      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
-      -webkit-background-clip: text;
-    }
-
-    .badge-title {
-      display: inline-block;
-      background: var(--accent-glow);
-      padding: 0.3rem 1rem;
-      border-radius: 40px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-
-    .role-badge {
-      display: flex;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-      margin: 1rem 0 0.5rem;
-    }
-    .role-pill {
-      background: var(--card-light);
-      border: 1px solid var(--accent);
-      border-radius: 40px;
-      padding: 0.25rem 1rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--accent);
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 1rem;
-      margin-top: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary, .btn-outline {
-      padding: 0.75rem 1.8rem;
-      border-radius: 40px;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: transform 0.2s, background 0.2s;
-    }
-    .btn-primary:hover, .btn-outline:hover { transform: translateY(-2px);}
-
-    .btn-primary {
-      background: var(--accent);
-      color: white;
-      border: none;
-    }
-
-    .btn-outline {
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      background: transparent;
-    }
-
-    .section-title {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 2rem;
-      position: relative;
-      display: inline-block;
-    }
-
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      margin-top: 1rem;
-    }
-
-    .skill-category {
-      background: var(--card-light);
-      border-radius: 1.5rem;
-      padding: 1.5rem;
-      flex: 1 1 240px;
-      border: 1px solid var(--border-light);
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition);
-    }
-    .skill-category:hover { box-shadow: var(--shadow-md);}
-
-    .skill-category h3 {
-      margin-bottom: 1rem;
-      font-size: 1.25rem;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .skill-tags span {
-      background: var(--bg-light);
-      padding: 0.3rem 0.8rem;
-      border-radius: 30px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      border: 1px solid var(--border-light);
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 2rem;
-      margin-top: 1rem;
-    }
-
-    .project-card {
-      background: var(--card-light);
-      border-radius: 1.5rem;
-      border: 1px solid var(--border-light);
-      overflow: hidden;
-      transition: var(--transition);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent);
-    }
-
-    .card-content {
-      padding: 1.5rem;
-    }
-
-    .project-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .tech-stack {
-      font-size: 0.75rem;
-      margin: 0.6rem 0 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .tech-stack span {
-      background: var(--accent-glow);
-      padding: 0.2rem 0.7rem;
-      border-radius: 20px;
-      font-family: monospace;
-      font-size: 0.7rem;
-    }
-
-    .project-desc {
-      color: var(--text-muted-light);
-      margin: 1rem 0;
-      font-size: 0.95rem;
-    }
-
-    .project-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-
-    .project-links a {
-      color: var(--accent);
-      margin-right: 1rem;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.85rem;
-    }
-
-    .difficulty {
-      font-size: 0.7rem;
-      background: #10b98120;
-      padding: 0.2rem 0.7rem;
-      border-radius: 20px;
-      color: #10b981;
-    }
-
-    .info-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      margin: 2rem 0;
-    }
-
-    .info-card {
-      background: var(--card-light);
-      border-radius: 1.5rem;
-      padding: 1.5rem;
-      flex: 1;
-      border: 1px solid var(--border-light);
-      transition: var(--transition);
-    }
-
-    .contact-links {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 0;
-      border-top: 1px solid var(--border-light);
-      margin-top: 3rem;
-    }
-
-    @media (max-width: 768px) {
-      .hero-content h1 { font-size: 2.2rem; }
-      .nav-links { gap: 1rem; }
-      .projects-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+@media (max-width:900px){
+  .hero-grid,.about-grid,.contact{grid-template-columns:1fr}
+  .photo-wrap{order:-1}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  #menuBtn{display:inline-block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:1rem;padding:1rem 1.25rem 1.3rem;background:var(--bg);border-bottom:1px solid var(--glass-line)}
+  .nav-links.open{display:flex}
+  section{padding:3rem 0}
+}
+@media (max-width:560px){
+  .now{grid-template-columns:auto 1fr}.now .badge{grid-column:1/-1;justify-self:start}
+  .contact{padding:1.6rem}
+  .btn{flex:1 1 100%;justify-content:center}
+  .projects-grid{grid-template-columns:1fr}
+  .float-chip{font-size:.72rem;padding:.4rem .7rem}
+}
+</style>
 </head>
 <body>
-  <nav class="navbar">
-    <div class="container nav-flex">
-      <div class="logo">OJ<span style="color:var(--accent);">.</span>dev</div>
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <button class="theme-toggle" id="darkModeToggle"><i class="fas fa-moon"></i> <span id="themeText">Dark</span></button>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="navbar" aria-label="Main">
+  <div class="container nav-flex">
+    <a href="#home" class="logo">Javis Otieno<span>.</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <button class="icon-btn" id="darkModeToggle" aria-label="Switch colour theme"><i class="fas fa-sun"></i> <span id="themeText">Light</span></button>
+    </div>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<main>
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="status glass"><i></i> Currently building Mazao Pulse</span>
+      <h1 class="hello">Hello<b>.</b></h1>
+      <p class="name">I’m Javis</p>
+      <p class="role" id="role" aria-live="polite">AgriTech Developer</p>
+      <p class="lead">I build farm management systems, dashboards and AI that turn everyday farm records into clear, data-driven decisions for farmers.</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary"><i class="fas fa-seedling"></i> Got a project?</a>
+        <a href="#projects" class="btn btn-outline"><i class="fas fa-folder-open"></i> See my work</a>
+      </div>
+      <div class="socials">
+        <a class="glass" href="https://github.com/JavisOtie831" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a class="glass" href="https://www.linkedin.com/in/javis-odhiambo/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a class="glass" href="mailto:odhiambojavis4@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
       </div>
     </div>
-  </nav>
+    <div class="photo-wrap">
+      <div class="ring"></div>
+      <div class="photo"><span aria-hidden="true">JO</span><img src="profile.jpg" alt="Javis Odhiambo Otieno" onerror="this.remove()"></div>
+      <span class="float-chip glass fc1"><i class="fas fa-seedling"></i> Farm data</span>
+      <span class="float-chip glass fc2"><i class="fas fa-chart-line"></i> Dashboards</span>
+      <span class="float-chip glass fc3"><i class="fas fa-brain"></i> AI forecasting</span>
+    </div>
+  </div>
+</section>
 
-  <main>
-    <section id="home" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="badge-title"><i class="fas fa-robot"></i> Software Developer & Data Scientist</span>
-          <h1>Otieno Javis</h1>
-          <div class="role-badge">
-            <span class="role-pill"><i class="fas fa-code"></i> Software Developer</span>
-            <span class="role-pill"><i class="fas fa-chart-line"></i> Data Scientist</span>
-            <span class="role-pill"><i class="fas fa-brain"></i> AI Engineer</span>
-          </div>
-          <p style="font-size: 1.2rem; color: var(--text-muted-light); margin: 1rem 0;">Building intelligent systems in EduTech, FinTech, AgriTech, Computer Vision & NLP</p>
-          <div class="btn-group">
-            <a href="#projects" class="btn-primary"><i class="fas fa-arrow-down"></i> View Projects</a>
-            <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
-          </div>
-        </div>
-        <div style="font-size: 6rem; opacity: 0.8;"><i class="fas fa-microchip" style="color: var(--accent);"></i></div>
+<div class="marquee" aria-label="Technologies"><div class="track" id="track"></div></div>
+
+<section id="about" class="container reveal">
+  <div class="about-grid">
+    <div class="services">
+      <div class="service glass"><i class="fas fa-tractor"></i><div><h3>Farm management systems</h3><p>Records for inventory, production and feeding in one place.</p></div></div>
+      <div class="service glass"><i class="fas fa-chart-pie"></i><div><h3>Data dashboards</h3><p>Live reports that show what is working on the farm.</p></div></div>
+      <div class="service glass"><i class="fas fa-brain"></i><div><h3>AI and integration</h3><p>Forecasting, anomaly detection and secure APIs linking systems.</p></div></div>
+    </div>
+    <div class="about">
+      <h2 class="title">About me</h2>
+      <p>I’m a <strong>software developer and data scientist</strong> in Nairobi. I spent three years at the University of Nairobi building systems used by 13,000 people, and now I focus that experience on <strong>agriculture</strong>.</p>
+      <p>Farmers often work from notebooks and memory. My systems give them one reliable record of their farm, and the insight to plan feed, stock and production with evidence instead of guesswork.</p>
+      <div class="stats">
+        <div class="stat glass"><b data-n="3" data-s="+">0</b><span>Years of experience</span></div>
+        <div class="stat glass"><b data-n="14" data-s="">0</b><span>Projects built</span></div>
+        <div class="stat glass"><b data-n="13000" data-s="">0</b><span>Users served</span></div>
+        <div class="stat glass"><b data-n="70" data-s="%">0</b><span>Faster queries</span></div>
       </div>
-    </section>
+      <div class="creds"><span>BSc Software Development, KCA University</span><span>Oracle Database Associate</span><span>Machine Learning Specialization</span><span>Azure Fundamentals (in progress)</span></div>
+    </div>
+  </div>
+</section>
 
-    <section id="about" class="container">
-      <h2 class="section-title">About me</h2>
-      <div style="background: var(--card-light); border-radius: 1.5rem; padding: 2rem; border:1px solid var(--border-light);">
-        <p style="font-size: 1.05rem; margin-bottom: 1rem;">I am a <strong>Software Developer and Data Scientist</strong> specializing in full-stack engineering, machine learning, and data-driven systems. I have experience building scalable web applications using PHP (Yii2), Python (Django), ASP.NET, and modern frontend technologies while leveraging AI for real-world impact. My work spans fintech systems, agritech platforms, transport management, CCTV data intelligence, aquatic data systems, and advanced AI domains like <strong>Natural Language Processing and Computer Vision</strong>.</p>
-        <p>I am passionate about solving meaningful problems in agriculture, finance, education, transportation, and data intelligence — with a focus on clean architecture, MLOps, and responsible AI.</p>
-      </div>
-    </section>
+<section id="projects" class="container">
+  <h2 class="title">Projects</h2>
+  <p class="sub">Each system is built to help farmers manage their data and make better decisions.</p>
+  <div class="now glass reveal">
+    <div class="ic"><i class="fas fa-leaf"></i></div>
+    <div><h3>Mazao Pulse</h3><p>Currently in development. A farm data project that turns daily farm records into clear insights for farmers.</p></div>
+    <span class="badge">In progress</span>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="agri" aria-pressed="false">Agriculture</button>
+    <button class="chip" data-f="fin" aria-pressed="false">Finance</button>
+    <button class="chip" data-f="sys" aria-pressed="false">Information systems</button>
+    <button class="chip" data-f="ai" aria-pressed="false">AI & machine learning</button>
+  </div>
+  <div class="projects-grid" id="projectsGrid"></div>
+</section>
 
-    <section id="skills" class="container" style="margin-top: 4rem;">
-      <h2 class="section-title">Technical Arsenal</h2>
-      <div class="skills-grid">
-        <div class="skill-category"><h3>Languages</h3><div class="skill-tags"><span>Python</span><span>PHP</span><span>C#</span><span>JavaScript</span><span>SQL</span></div></div>
-        <div class="skill-category"><h3>Frameworks</h3><div class="skill-tags"><span>Django</span><span>Yii2</span><span>ASP.NET</span><span>Bootstrap 5</span><span>React</span></div></div>
-        <div class="skill-category"><h3>ML & Data Science</h3><div class="skill-tags"><span>Scikit-learn</span><span>Pandas</span><span>NLP (spaCy,NLTK)</span><span>OpenCV</span><span>TensorFlow</span><span>XGBoost</span></div></div>
-        <div class="skill-category"><h3>Databases</h3><div class="skill-tags"><span>MySQL</span><span>PostgreSQL</span><span>Oracle DB</span></div></div>
-        <div class="skill-category"><h3>Tools & DevOps</h3><div class="skill-tags"><span>Git/GitHub</span><span>REST APIs</span><span>Docker</span><span>Jupyter</span></div></div>
-      </div>
-    </section>
+<section id="contact" class="container reveal">
+  <div class="contact glass">
+    <div>
+      <h2 class="title">Let’s grow something useful</h2>
+      <p>Working on an agritech idea, or hiring for a software or data role? Send me a message.</p>
+      <a class="btn btn-primary" href="mailto:odhiambojavis4@gmail.com"><i class="fas fa-envelope"></i> Email me</a>
+    </div>
+    <div class="contact-links">
+      <a class="contact-item" href="mailto:odhiambojavis4@gmail.com"><i class="fas fa-envelope"></i> odhiambojavis4@gmail.com</a>
+      <a class="contact-item" href="tel:+254759959173"><i class="fas fa-phone-alt"></i> +254 759 959 173</a>
+      <a class="contact-item" href="https://github.com/JavisOtie831" target="_blank" rel="noopener"><i class="fab fa-github"></i> github.com/JavisOtie831</a>
+      <a class="contact-item" href="https://www.linkedin.com/in/javis-odhiambo/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> linkedin.com/in/javis-odhiambo</a>
+      <span class="contact-item"><i class="fas fa-location-dot"></i> Nairobi, Kenya</span>
+    </div>
+  </div>
+</section>
+</main>
+<footer>© 2026 Javis Odhiambo Otieno · AgriTech Software Developer & Data Scientist</footer>
 
-    <!-- Projects Section (13 projects including new EduTech AI projects) -->
-    <section id="projects" class="container" style="margin-top: 4rem;">
-      <h2 class="section-title">Flagship Projects</h2>
-      <div class="projects-grid">
-        <!-- Aquatic Data Management -->
-        <div class="project-card"><div class="card-content"><div class="project-title">Aquatic Data Management <span class="difficulty"><i class="fas fa-chart-line"></i> Interm.</span></div><div class="tech-stack"><span>PHP/Yii2</span><span>MySQL</span></div><div class="project-desc">Web-based aquaculture farm management: inventory, production tracking, decision support.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOtie831/aquadata" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">🌾 AgriTech</span></div></div></div>
-        <!-- Farm Management System -->
-        <div class="project-card"><div class="card-content"><div class="project-title">Farm Management System <span class="difficulty"><i class="fas fa-seedling"></i> Advanced</span></div><div class="tech-stack"><span>Python/Django</span><span>PostgreSQL</span></div><div class="project-desc">Smart farm operations, inventory & productivity analytics for agribusiness.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOtie831/farmpython" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">🚜 AgriTech</span></div></div></div>
-        <!-- Fish Farm Management -->
-        <div class="project-card"><div class="card-content"><div class="project-title">Fish Farm Management <span class="difficulty"><i class="fas fa-fish"></i> Interm.</span></div><div class="tech-stack"><span>PHP/Yii2</span><span>MySQL</span></div><div class="project-desc">Stock tracking, feeding schedules, production monitoring for fish farming.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/fishfarm" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">🐟 AquaTech</span></div></div></div>
-        <!-- Fintech Financial Statement -->
-        <div class="project-card"><div class="card-content"><div class="project-title">Fintech Financial Statement <span class="difficulty"><i class="fas fa-chart-pie"></i> Advanced</span></div><div class="tech-stack"><span>PHP/Yii2</span><span>MySQL</span></div><div class="project-desc">Banking platform for financial statements, reporting, accounting ops.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/Finance" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">💰 FinTech</span></div></div></div>
-        <!-- CCTV Sales Data Management -->
-        <div class="project-card"><div class="card-content"><div class="project-title">CCTV Sales Data Management <span class="difficulty">Interm.</span></div><div class="tech-stack"><span>Python</span><span>PostgreSQL</span></div><div class="project-desc">Track CCTV sales, customer records, inventory with DB reporting.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/cctvmis" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">📊 Data Systems</span></div></div></div>
-        <!-- AI-Powered University Course Recommendation System -->
-        <div class="project-card"><div class="card-content"><div class="project-title">AI Course Recommendation <span class="difficulty"><i class="fas fa-graduation-cap"></i> Expert</span></div><div class="tech-stack"><span>Python</span><span>TF-IDF</span><span>Cosine Similarity</span><span>Pandas</span></div><div class="project-desc">AI-powered recommendation engine for university students. Uses TF-IDF and cosine similarity to suggest courses based on title, difficulty, ratings, and enrollment patterns. Helps students choose electives and specializations.</div><div class="project-meta"><div class="project-links"><a href="https://colab.research.google.com/drive/166i3K8_R5n_z8x_hzI7LepdEbWz0Ptl6?usp=sharing" target="_blank"><i class="fab fa-google"></i> Colab</a></div><span class="difficulty">🎓 EduTech / AI</span></div></div></div>
-        <!-- Energy Load Prediction Using Machine Learning -->
-        <div class="project-card"><div class="card-content"><div class="project-title">Energy Load Prediction <span class="difficulty"><i class="fas fa-bolt"></i> Expert</span></div><div class="tech-stack"><span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>Time Series</span></div><div class="project-desc">Load forecasting model for energy/resource demand using PDB dataset. Predicts future consumption patterns to optimize utilities and resource management.</div><div class="project-meta"><div class="project-links"><a href="https://colab.research.google.com/drive/1VGi6g22-4D5jJcB8hj5bnwqwKbpvAr4W?usp=sharing" target="_blank"><i class="fab fa-google"></i> Colab</a></div><span class="difficulty">⚡ Energy / AI</span></div></div></div>
-        <!-- Retail Sales Prediction -->
-        <div class="project-card"><div class="card-content"><div class="project-title">Retail Sales Prediction <span class="difficulty">Expert</span></div><div class="tech-stack"><span>Scikit-learn</span><span>Pandas</span><span>Regression</span></div><div class="project-desc">Predictive modeling for retail sales trends + forecasting to improve business intelligence and inventory planning.</div><div class="project-meta"><div class="project-links"><a href="https://colab.research.google.com/drive/1PnscvOPPLdk3fJ3vVubAYeXL-HSsBLHZ?usp=sharing" target="_blank"><i class="fab fa-google"></i> Colab</a></div><span class="difficulty">🤖 Retail AI</span></div></div></div>
-        <!-- Transport MIS (Oracle) -->
-        <div class="project-card"><div class="card-content"><div class="project-title">Transport MIS (Oracle) <span class="difficulty">Advanced</span></div><div class="tech-stack"><span>PHP/Yii2</span><span>Oracle DB</span></div><div class="project-desc">University transport scheduling, tracking, logistics with Oracle integration.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/TransportMIS" target="_blank"><i class="fab fa-github"></i> Code</a> <span><img src="https://media.licdn.com/media/AAYQAQSOAAgAAQAAAAAAABy3-hIQRcT8QpykdK6OdWi7yQ.png" width="16" alt="Oracle"></span></div><span class="difficulty">🚌 EdTech</span></div></div></div>
-        <!-- NLP Text Analysis Suite -->
-        <div class="project-card"><div class="card-content"><div class="project-title">NLP Text Analysis Suite <span class="difficulty"><i class="fas fa-language"></i> Expert</span></div><div class="tech-stack"><span>Python</span><span>spaCy</span><span>NLTK</span><span>Transformers</span></div><div class="project-desc">Natural language processing pipeline for sentiment analysis, named entity recognition, and text classification. Applied to financial documents and customer feedback.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/NLP1" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">🧠 NLP / AI</span></div></div></div>
-        <!-- Computer Vision Project -->
-        <div class="project-card"><div class="card-content"><div class="project-title">Real-time CV: Object Detection <span class="difficulty"><i class="fas fa-eye"></i> Advanced</span></div><div class="tech-stack"><span>Python</span><span>OpenCV</span><span>YOLO</span><span>TensorFlow</span></div><div class="project-desc">Real-time video analysis and object detection system for surveillance & retail analytics. Detects multiple classes with live webcam/stream support.</div><div class="project-meta"><div class="project-links"><a href="https://github.com/JavisOTie/realtimeCV" target="_blank"><i class="fab fa-github"></i> Code</a></div><span class="difficulty">🖥️ Computer Vision</span></div></div></div>
+<script>
+(function(){
+  var G="fab fa-github",C="fab fa-google";
+  var projects=[
+    {t:"Farm Management System",c:"agri",tag:"Agriculture",s:["Python/Django","PostgreSQL"],d:"Farm operations, inventory and productivity analytics for agribusiness.",h:"Farmers keep inventory and activity in one place instead of notebooks, and productivity analytics show what is working so they can plan inputs and effort with evidence.",l:[["Code","https://github.com/JavisOtie831/farmpython",G]]},
+    {t:"Aquatic Data Management",c:"agri",tag:"Agriculture",s:["PHP/Yii2","MySQL"],d:"Aquaculture farm management covering inventory, production tracking and decision support.",h:"Production and stock records become structured and reportable, so fish farmers can compare results over time and decide with data.",l:[["Code","https://github.com/JavisOtie831/aquadata",G]]},
+    {t:"Fish Farm Management",c:"agri",tag:"Agriculture",s:["PHP/Yii2","MySQL"],d:"Stock tracking, feeding schedules and production monitoring for fish farming.",h:"Feeding schedules and stock tracking replace guesswork, helping farmers control feed use and spot production problems early.",l:[["Code","https://github.com/JavisOTie/fishfarm",G]]},
+    {t:"Transport MIS (Oracle)",c:"sys",tag:"Information systems",s:["PHP/Yii2","Oracle DB"],d:"Transport scheduling, tracking and logistics with Oracle integration.",h:"The same scheduling and tracking logic applies to produce collection and farm-to-market transport.",l:[["Code","https://github.com/JavisOTie/TransportMIS",G]]},
+    {t:"Fintech Financial Statement",c:"sys fin",tag:"Finance",s:["PHP/Yii2","MySQL"],d:"Banking platform for financial statements, reporting and accounting operations.",h:"Clear financial statements help farm businesses understand their costs, income and profit.",l:[["Code","https://github.com/JavisOTie/Finance",G]]},
+    {t:"CCTV Sales Data Management",c:"sys",tag:"Information systems",s:["Python","PostgreSQL"],d:"Tracks sales, customer records and inventory with database reporting.",h:"The same record-keeping approach transfers to farm input stock and buyer records.",l:[["Code","https://github.com/JavisOTie/cctvmis",G]]},
+    {t:"Missing Marks & Grade Anomaly Detection",c:"ai",tag:"AI",s:["Python","Scikit-learn","Isolation Forest"],d:"Detects missing marks and unusual grading patterns to protect academic integrity.",h:"Anomaly detection like this flags incomplete or unusual farm and cooperative records so data stays trustworthy.",l:[["Colab","https://colab.research.google.com/drive/17pZLH8a8SRxq22932Urdh8AkLxWbaoBN?usp=sharing",C]]},
+    {t:"University Financial Outcome Prediction",c:"ai fin",tag:"AI · Finance",s:["Python","XGBoost","Random Forest"],d:"Predicts financial outcomes and analyses institutional performance.",h:"Financial prediction can support farm budgeting and forecasting of costs and revenue.",l:[["Colab","https://colab.research.google.com/drive/1XBJpm6WShIWgyvXq7Q9zxrIYPISPs3Jp?usp=sharing",C]]},
+    {t:"Retail Sales Prediction",c:"ai fin",tag:"AI · Forecasting",s:["Scikit-learn","Pandas","Regression"],d:"Sales trend forecasting for inventory planning, with a 21% accuracy improvement.",h:"Demand forecasting helps farmers plan how much produce to stock and sell.",l:[["Colab","https://colab.research.google.com/drive/1PnscvOPPLdk3fJ3vVubAYeXL-HSsBLHZ?usp=sharing",C]]},
+    {t:"Energy Load Prediction",c:"ai",tag:"AI · Forecasting",s:["Python","Scikit-learn","Time Series"],d:"Forecasts energy and resource demand to optimise resource management.",h:"Forecasting resource demand can help plan irrigation, cold storage and farm energy use.",l:[["Colab","https://colab.research.google.com/drive/1VGi6g22-4D5jJcB8hj5bnwqwKbpvAr4W?usp=sharing",C]]},
+    {t:"AI Course Recommendation",c:"ai",tag:"AI",s:["Python","TF-IDF","Cosine Similarity"],d:"Recommends courses to students from title, difficulty, ratings and enrolment.",h:"Recommendation logic can be adapted to suggest suitable training or inputs to farmers.",l:[["Colab","https://colab.research.google.com/drive/166i3K8_R5n_z8x_hzI7LepdEbWz0Ptl6?usp=sharing",C]]},
+    {t:"NLP Text Analysis Suite",c:"ai fin",tag:"AI · NLP",s:["Python","spaCy","NLTK","Transformers"],d:"Sentiment analysis, entity recognition and text classification for financial documents and feedback.",h:"Text analysis can turn farmer feedback and market reports into usable insight.",l:[["Code","https://github.com/JavisOTie/NLP1",G]]},
+    {t:"Real-time Object Detection",c:"ai",tag:"AI · Computer vision",s:["Python","OpenCV","YOLO","TensorFlow"],d:"Real-time video analysis and multi-class object detection.",h:"Object detection can support crop and livestock monitoring.",l:[["Code","https://github.com/JavisOTie/realtimeCV",G]]}
+  ];
+  var grid=document.getElementById('projectsGrid');
+  function render(f){
+    grid.innerHTML=projects.filter(function(p){return f==='all'||p.c.split(' ').indexOf(f)>-1}).map(function(p,i){
+      var a=p.c.indexOf('agri')>-1;
+      return '<article class="project-card glass'+(a?' agri':'')+'" style="animation-delay:'+(i*60)+'ms"><div class="tag">'+p.tag+'</div><h3 class="project-title">'+p.t+'</h3><p class="project-desc">'+p.d+'</p><div class="help"><b>'+(a?'How it helps farmers':'Relevance to agribusiness')+'</b>'+p.h+'</div><div class="tech-stack">'+p.s.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><div class="project-links">'+p.l.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener"><i class="'+l[2]+'"></i> '+l[0]+'</a>'}).join('')+'</div></article>';
+    }).join('');
+  }
+  render('all');
+  document.getElementById('filters').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    this.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});
+    render(b.dataset.f);
+  });
 
-        <!-- NEW: AI Missing Marks Detection & Grade Anomaly System -->
-        <div class="project-card"><div class="card-content"><div class="project-title">AI Missing Marks & Grade Anomaly <span class="difficulty"><i class="fas fa-exclamation-triangle"></i> Expert</span></div><div class="tech-stack"><span>Python</span><span>Scikit-learn</span><span>Isolation Forest</span><span>Pandas</span><span>Matplotlib</span></div><div class="project-desc">Intelligent system that detects missing marks and identifies grade anomalies/outliers in university grading systems. Flags incomplete records and suspicious grading patterns to ensure academic integrity.</div><div class="project-meta"><div class="project-links"><a href="https://colab.research.google.com/drive/17pZLH8a8SRxq22932Urdh8AkLxWbaoBN?usp=sharing" target="_blank"><i class="fab fa-google"></i> Colab</a></div><span class="difficulty">🎓 EduTech AI</span></div></div></div>
+  /* skills marquee */
+  var sk=["Python","PHP","JavaScript","React","Django","Yii2","PostgreSQL","MySQL","Oracle","Power BI","Scikit-learn","TensorFlow","REST APIs","Docker","Azure","AWS","Git"];
+  var h=sk.map(function(x){return '<span>'+x+'</span>'}).join('');
+  document.getElementById('track').innerHTML=h+h;
 
-        <!-- NEW: AI-Based University Financial Outcome Prediction & Institutional Performance Analysis -->
-        <div class="project-card"><div class="card-content"><div class="project-title">Univ. Financial Outcome Prediction <span class="difficulty"><i class="fas fa-chart-line"></i> Expert</span></div><div class="tech-stack"><span>Python</span><span>XGBoost</span><span>Random Forest</span><span>Pandas</span><span>Seaborn</span></div><div class="project-desc">Machine learning system that predicts university financial outcomes and analyzes institutional performance metrics. Helps universities optimize resource allocation and strategic planning.</div><div class="project-meta"><div class="project-links"><a href="https://colab.research.google.com/drive/1XBJpm6WShIWgyvXq7Q9zxrIYPISPs3Jp?usp=sharing" target="_blank"><i class="fab fa-google"></i> Colab</a></div><span class="difficulty">📊 EduTech / FinAI</span></div></div></div>
-      </div>
-    </section>
+  /* rotating role */
+  var roles=["AgriTech Developer","Data Scientist","Software Engineer"],ri=0,rl=document.getElementById('role');
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setInterval(function(){ri=(ri+1)%roles.length;rl.textContent=roles[ri]},2600);
+  }
 
-    <!-- Experience & Education -->
-    <section class="container" style="margin-top: 3rem;">
-      <div class="info-grid">
-        <div class="info-card"><h3><i class="fas fa-briefcase"></i> Experience Highlights</h3><p style="margin-top:1rem;">▪ Full-stack developer & Data Science consultant on fintech & agritech solutions<br>▪ Built AI recommendation engine for university course selection (TF-IDF, cosine similarity)<br>▪ Grade anomaly detection system to ensure academic integrity & identify missing marks<br>▪ University financial performance prediction & institutional analytics<br>▪ Energy load prediction models for demand forecasting & resource optimization<br>▪ Retail sales forecasting (+21% accuracy improvement)<br>▪ NLP pipelines for document analysis & real-time CV object detection systems<br>▪ Database architect for Oracle/PostgreSQL transport management systems</p></div>
-        <div class="info-card"><h3><i class="fas fa-graduation-cap"></i> Education</h3><p style="margin-top:1rem; font-weight: 600;">Bachelor of Science in Software Development</p><p>KCA University, Kenya</p><p style="margin-top:0.8rem;"><i class="fas fa-certificate"></i> Certifications: Oracle Database Associate, Machine Learning Specialization, Advanced Python for Data Science</p></div>
-      </div>
-    </section>
+  /* theme (dark by default) */
+  var btn=document.getElementById('darkModeToggle'),txt=document.getElementById('themeText'),ico=btn.querySelector('i');
+  function apply(d){document.body.classList.toggle('dark',d);txt.textContent=d?'Light':'Dark';ico.className=d?'fas fa-sun':'fas fa-moon'}
+  var st=null;try{st=localStorage.getItem('theme')}catch(e){}
+  apply(st?st==='dark':true);
+  btn.addEventListener('click',function(){var d=!document.body.classList.contains('dark');apply(d);try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}});
 
-    <!-- Contact Section -->
-    <section id="contact" class="container" style="margin-top: 2rem;">
-      <h2 class="section-title">Let’s connect</h2>
-      <div style="background: var(--card-light); border-radius: 1.5rem; padding: 2rem; border:1px solid var(--border-light);">
-        <div class="contact-links">
-          <div class="contact-item"><i class="fas fa-envelope" style="color:var(--accent);"></i> odhiambojavis4@gmail.com</div>
-          <div class="contact-item"><i class="fas fa-phone-alt"></i> +254 759 959173</div>
-          <div class="contact-item"><i class="fab fa-github"></i> <a href="https://github.com/JavisOtie831" target="_blank" style="color:var(--accent);">github.com/JavisOtie831</a></div>
-          <div class="contact-item"><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/javis-odhiambo/" target="_blank" style="color:var(--accent);">linkedin.com/in/javis-odhiambo</a></div>
-        </div>
-        <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="https://github.com/JavisOtie831" class="btn-outline" style="padding:0.5rem 1.2rem;"><i class="fab fa-github"></i> GitHub profile</a>
-<!--          <a href="#" class="btn-outline" style="padding:0.5rem 1.2rem;"><i class="fas fa-file-alt"></i> Download Resume</a>-->
-        </div>
-      </div>
-    </section>
+  /* mobile menu + smooth scroll */
+  var menu=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
+  menu.addEventListener('click',function(){var o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(this.getAttribute('href'));
+      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});links.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+    });
+  });
 
-    <footer>
-      <div class="container">
-        <p>© 2026 Otieno Javis — Software Developer & Data Scientist | AI, Full-stack & Intelligent Systems</p>
-      </div>
-    </footer>
-  </main>
-
-  <script>
-    (function() {
-      const toggleBtn = document.getElementById('darkModeToggle');
-      const themeTextSpan = document.getElementById('themeText');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const stored = localStorage.getItem('theme');
-      if (stored === 'dark' || (!stored && prefersDark)) {
-        document.body.classList.add('dark');
-        if(themeTextSpan) themeTextSpan.innerText = 'Light';
-      } else {
-        document.body.classList.remove('dark');
-        if(themeTextSpan) themeTextSpan.innerText = 'Dark';
-      }
-
-      if(toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-          if(document.body.classList.contains('dark')) {
-            document.body.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
-            if(themeTextSpan) themeTextSpan.innerText = 'Dark';
-          } else {
-            document.body.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
-            if(themeTextSpan) themeTextSpan.innerText = 'Light';
-          }
-        });
-      }
-
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-          const href = this.getAttribute('href');
-          if(href === "#" || href === "") return;
-          const target = document.querySelector(href);
-          if(target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth' });
-          }
-        });
-      });
-    })();
-  </script>
+  /* scroll spy, reveal, count-up */
+  function count(el){
+    var n=+el.dataset.n,s=el.dataset.s,t0=null;
+    function f(t){t0=t0||t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString()+s;if(p<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  }
+  var nums=document.querySelectorAll('[data-n]');
+  if('IntersectionObserver' in window){
+    var navA=document.querySelectorAll('.nav-links a[href^="#"]');
+    var spy=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)navA.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){spy.observe(s)});
+    var rv=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');en.target.querySelectorAll('[data-n]').forEach(count);rv.unobserve(en.target)}})},{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(function(r){rv.observe(r)});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(r){r.classList.add('in')});nums.forEach(count);
+  }
+})();
+</script>
 </body>
 </html>
